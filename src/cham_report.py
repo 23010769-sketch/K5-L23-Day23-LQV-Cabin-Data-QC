@@ -3,6 +3,7 @@
 import argparse
 import csv
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -253,6 +254,11 @@ def doi_chieu_report(tai_tao, da_nop):
 
 
 def main():
+    # Bảo đảm các thông báo tiếng Việt hiển thị được trên console Windows cp1252.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report")
     parser.add_argument("dap_an")

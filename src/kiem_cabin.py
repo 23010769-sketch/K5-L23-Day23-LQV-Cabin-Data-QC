@@ -20,7 +20,7 @@ Phần TODO-1 … TODO-7 là phần bắt buộc của Lab. Phần TUỲ CHỌN 
 Được nhờ trợ lý AI viết code, nhưng: quy tắc lấy từ guideline, không để AI đoán;
 chạy thử trên dòng sai cố ý và dòng đúng trước khi tin; không dán ảnh mặt vào AI.
 """
-import argparse, csv, json, math, os, re, statistics
+import argparse, csv, json, math, os, re, statistics, sys
 from collections import Counter, defaultdict
 
 from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIEM, GHE,
@@ -562,6 +562,12 @@ def tuychon_bai3_vi_tri(L):
 
 # =====================================================================
 def main():
+    # PowerShell trên Windows có thể dùng cp1252, không in được thông báo tiếng Việt.
+    # Cấu hình UTF-8 để lệnh QC hoàn tất thay vì lỗi ở dòng tổng kết cuối.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("lo"); ap.add_argument("--out", default="report.csv")
     a = ap.parse_args()
