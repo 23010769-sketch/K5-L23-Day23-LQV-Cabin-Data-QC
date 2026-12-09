@@ -5,45 +5,53 @@ Người lập: Lương Quốc Việt (TV1), bản nháp để cả nhóm rà so
 ## 1. Máy quét gì
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 |---|---|---|---|
-| Hồ sơ (manifest 354 dòng, phiếu 56, người 110, chia tập, ma trận 15 ô) | 354 dòng manifest | 27 | 27 |
-| DMS (8 clip × 360 frame, 11 sự kiện, 50 điểm Bài 3) | 8 clip / 2880 frame | 16 | 16 |
-| OMS (Bài 1, 2, 4; 40 ảnh, 264 nhãn) | 40 ảnh / 264 nhãn | 12 | 12 |
-| **Tổng** | | **55** | **55** |
+| Hồ sơ (manifest, phiếu, chia tập, ma trận) | 354 dòng manifest, 56 phiếu, 110 người, 15 ô ma trận | 29 | 29 |
+| DMS (frame, sự kiện, Bài 3) | 8 clip / 2880 frame / 11 sự kiện | 23 | 16 |
+| OMS (Bài 1, 2, 4) | 40 ảnh / 264 nhãn | 23 | 12 |
+| **Tổng** | | **75** | **57** |
 
-Script: `src/kiem_cabin.py` (đã hoàn thành TODO-1 đến TODO-7), chạy trên lô CAB-B01 ra `ket-qua/report_CAB-B01.csv`.
+Mức còn lại: DMS 6 `tb` + 1 `thap`; OMS 6 `tb` + 5 `thap` (các quy tắc nâng cao, cố ý không đặt mức cao vì cần người mở ảnh).
 
-Kiểm trên lô luyện CAB-L01 (đối chiếu đáp án): recall bắt buộc 100% (26/26), precision bắt buộc 89,7% (26/29). Hai cờ nhầm còn lại thuộc nhóm mặt nạ S4 và nhãn GPS tắt của checker có sẵn (xem mục 3).
+Script: `src/kiem_cabin.py` (TODO-1 đến TODO-7 và cả bốn nhóm quy tắc tuỳ chọn), chạy trên lô CAB-B01 ra `ket-qua/report_CAB-B01.csv`. Quy tắc nhờ AI: `src/quy_tac_ai.py` (xem `ket-qua/prompt_ai.md`).
+
+Kiểm trên lô luyện CAB-L01 (đối chiếu đáp án):
+- Phần bắt buộc: recall 100% (26/26), precision 92,9% (26/28). Ngưỡng của lab là 80% và 70%.
+- Phần tuỳ chọn: recall 100% (5/5), precision 50%. Cờ thừa của phần này là triệu chứng thật của lỗi đã biết (`lech_kich_ban`, `seat_theo_hong` ở ann=13) hoặc ca cần mở ảnh theo thiết kế (`ghe_tre_khong_tre`: ghế trống hay thiếu nhãn trẻ).
 
 ## 2. Người xem gì
-- **Đã mở ảnh OMS: 11/11 ảnh có cờ OMS** (ảnh 3, 9, 12, 17, 21, 23, 26, 28, 31, 33, 38, lưu tại `ket-qua/issue/`). Cả 12 cờ OMS mức cao đều được ghi là lỗi thật, kèm bằng chứng trong `ket-qua/issue_list.csv`.
-- **Đã đối chiếu dữ liệu: 12 cờ hồ sơ** với `manifest.csv`, `phieu_dong_y.csv`, `chia_tap.csv`, `muc_tieu.json`. Không mở ảnh vì đây là tra cứu bảng.
-- **Đã mở ảnh/biểu đồ DMS: 5 cờ** (cab_1001, 1002, 1004, 1005, 1006) bằng `xem.py ear` và `xem.py dms`. Cả 5 là lỗi thật. Chưa phát lại file video gốc.
-- Mẫu kiểm tay ngoài cờ: **chưa thực hiện**. Cần mở thêm ảnh OMS không có cờ và một số clip DMS để ước lượng lỗi lọt.
-- Trong số đã mở: 17 lỗi thật (12 OMS + 5 DMS), 0 hợp lệ, precision ước lượng 100%. Con số này lạc quan vì chỉ mở các cờ cao và do một người nhận định, chưa được kiểm chéo. 12 cờ hồ sơ được tra bảng CSV.
+- **OMS: đã mở 17 ảnh** (ảnh 3, 9, 10, 12, 15, 17, 18, 21, 23, 26, 28, 31, 33, 36, 37, 38, 39). Cả 12 cờ mức cao đều là lỗi thật. Ảnh lưu tại `ket-qua/issue/`.
+- **DMS: đã mở biểu đồ/ảnh frame của 6 clip** (cab_1001, 1002, 1004, 1005, 1006, 1008) bằng `xem.py ear` và `xem.py dms`; chưa phát lại file video gốc. Thêm 1 cờ (cab_1003) đối chiếu `frames.csv` với `kich_ban.csv`.
+- **Hồ sơ: đã đối chiếu 18 cờ** với `manifest.csv`, `phieu_dong_y.csv`, `chia_tap.csv`, `muc_tieu.json`. Không mở ảnh vì đây là tra cứu bảng.
+- Tổng `issue_list.csv`: 46 dòng, gồm 39 lỗi thật và 7 ca hợp lệ đối chứng.
+- Trong số đã mở: 39 lỗi thật, 7 hợp lệ, precision ước lượng = 39/46 ≈ 85%. Mẫu này thiên về cờ mức cao nên có thể lạc quan, và do một người nhận định, chưa được kiểm chéo.
+- Ca hợp lệ đã xác nhận: ghế trẻ em trống ở 4 ảnh (ảnh 10, 18, 37, 39, khớp kịch bản OMS-02), cab_1006 ngẩng đầu nhìn trần (kịch bản DMS-06), belt=fastened ở ảnh 31 vì ảnh thấy dây, ghi chú "GPS tắt khi thu" ở cab_2019 (không có toạ độ).
+- Mẫu kiểm tay ngoài cờ (ảnh/clip KHÔNG bị cờ): **chưa thực hiện**, nên chưa ước lượng được tỉ lệ lỗi lọt.
 
 ## 3. Rủi ro đã biết (nói thật phần còn lọt)
-- **DMS mới mở 5/16 cờ.** 11 cờ còn lại (EAR, đảo trái-phải, Point ID trùng, Occluded + Outside, chồng sự kiện, nhắm mắt thiếu sự kiện) chưa được xem hình.
+- **DMS mới mở 6/8 clip.** Chưa xem hình cho phần lớn cờ EAR, đảo trái-phải, Point ID trùng, Occluded + Outside và chồng sự kiện. Chưa mở clip cab_1007 (chỉ thấy cờ cấp clip và chồng sự kiện).
 - **Lỗi script không thấy được:**
   - Mặt nạ dây lệch nhưng không cắt qua cổ tay (script chỉ kiểm cổ tay).
-  - Trẻ ở ghế trẻ em mà không có nhãn person (mục tuỳ chọn, chưa làm).
-  - Ghế theo hông, belt=fastened khi bị che, MAR và số sự kiện theo kịch bản (mục tuỳ chọn, chưa làm).
+  - Tên hoặc biển số viết theo dạng chưa có trong mẫu regex (ví dụ tên không dấu gạch, biển số kiểu khác).
   - Ngáp/nhắm mắt nằm lọt giữa hai ngưỡng sự kiện.
-- **Quy tắc còn báo sai:**
-  - Mặt nạ thiếu của S4 (ann=19, ann=73 trong lô luyện): đây là hệ quả của nhãn ghế hoặc belt sai, không phải thiếu dây. Cần sửa nhãn gốc trước.
-  - Checker có sẵn báo "GPS tắt" là cờ nhầm (CAB-L01-032). Cần thêm điều kiện ở mục tuỳ chọn.
-  - Ô 2/Ô 3: script chưa biết ngữ cảnh ngoài manifest, ví dụ phiếu gửi sau.
-- **Ngưỡng EAR theo clip** dựa trên trung vị lúc mở mắt. Clip có quá ít frame mở mắt sẽ có ngưỡng kém tin cậy.
+- **Quy tắc còn báo nhầm hoặc gây nhiễu:**
+  - `thieu_mat_na` ở ghế bị gán sai seat (ví dụ ảnh 38): lỗi gốc là nhãn ghế, không phải thiếu dây.
+  - `ghe_tre_khong_tre` luôn cần người mở ảnh vì không phân biệt được ghế trống hợp lệ với thiếu nhãn trẻ: 4/5 cờ ở lô này là ghế trống hợp lệ.
+  - `lech_kich_ban` và `seat_theo_hong` thường là triệu chứng thứ hai của một lỗi đã có cờ khác.
+- **Ngưỡng EAR theo clip** dựa trên trung vị lúc mở mắt; clip có quá ít frame mở mắt sẽ có ngưỡng kém tin cậy. Ngưỡng MAR 0,6 chọn từ hai lô (ngáp ≈ 0,97, nói ≈ 0,3), chưa thử trên lô khác.
 
 ## 4. Quyết định lô: Release / Hold / Rework
-- **Quyết định (đề xuất): Hold.** Chưa release. Cần Rework phần hồ sơ trước khi xem xét lại.
+- **Quyết định (đề xuất): Hold.** Chưa release cho khách. Cần Rework hồ sơ và nhãn trước khi xem xét lại.
 - **Lý do (dẫn mã issue):**
-  - Hồ sơ: phiếu C021 đã rút nhưng 5 clip vẫn còn trong manifest (I-013 là đại diện; đủ 5 clip trong report). Phiếu sai người C001 (I-014). Phiếu C045 do nhân viên tick (I-015) và phiếu C026 thiếu tick rut_lai (I-016), mỗi phiếu có nhiều clip liên quan. Một clip thật thiếu phiếu (I-017). Ô 1 thiếu 3 ô ma trận (I-022 đến I-024). Ô 3 có 3 synthetic trong test (I-019 đến I-021) và P002 ở cả hai tập (I-018).
-  - OMS: 12 lỗi thật ở mức cao, gồm trùng ghế, trẻ ở ghế lái, thiếu thuộc tính, thiếu mặt nạ 3 ghế, mặt nạ phủ tay, pose đảo trái-phải, điểm occluded + outside, thiếu skeleton (I-001 đến I-012).
-  - DMS: 5 lỗi thật đã xem hình (I-025 đến I-029): phone đảo start/end, chớp mắt bị gán eyes_closed, yawn lệch khoảng 60 frame, gaze trống, thiếu skeleton longmayphai.
+  - **Lộ danh tính (nghiêm trọng nhất):** tên thật trong tên file `Nguyen_Van_An_ngap.mp4` (I-030), `tran.thi.binh_dms03.mp4` (I-032); toạ độ trong ghi chú cab_2252 (I-031) và cab_2078 (I-033); biển số xe trong ghi chú cab_2276 (I-034). Dữ liệu cá nhân thật không được ra khỏi nhóm.
+  - **Đồng ý:** phiếu C021 đã rút nhưng 5 clip vẫn trong manifest (I-013 là đại diện); phiếu C001 gán sai người (I-014); phiếu C045 do nhân viên tick (I-015); phiếu C026 thiếu tick `rut_lai` (I-016); một clip thật không có phiếu (I-017).
+  - **Ô 1/Ô 3:** 3 ô ma trận thiếu clip thật (I-022 đến I-024); 3 synthetic trong tập test (I-019 đến I-021); P002 có clip ở cả train và test (I-018).
+  - **OMS:** 12 lỗi thật mức cao (I-001 đến I-012: trùng ghế, trẻ ở ghế lái, thiếu thuộc tính, thiếu mặt nạ 3 ghế, mặt nạ phủ tay, pose đảo trái-phải, điểm occluded + outside, thiếu skeleton) cộng I-039, I-040, I-045.
+  - **DMS:** 7 lỗi thật đã xem hình (I-025 đến I-029, I-036, I-038): phone đảo start/end, chớp mắt bị gán eyes_closed, yawn lệch khoảng 60 frame, gaze trống, thiếu skeleton longmayphai, nhãn miệng sai ở cab_1008, thiếu sự kiện nhắm mắt ở cab_1003.
 - **Việc phải xong trước khi gửi khách:**
-  1. Tạm giữ các clip của C021, C045, C026 và cab_2094, xin lại phiếu đúng người.
-  2. Chuyển 3 synthetic về train và chia lại P002 vào một tập.
-  3. Thu thêm clip thật cho 3 ô ma trận thiếu.
-  4. Sửa 12 lỗi OMS mức cao (seat, age, belt, mặt nạ, pose).
-  5. Sửa 5 lỗi DMS trong `events.csv`, `frames.csv`, `face_points.csv`; xem tiếp 11 cờ DMS còn lại.
-  6. Chạy lại `kiem_cabin.py` và so sánh số cờ với report hiện tại.
+  1. Xoá tên thật, toạ độ và biển số khỏi tên file và ghi chú (I-030 đến I-034), đổi tên file theo mã người.
+  2. Tạm giữ và xin lại phiếu cho clip của C021, C045, C026 và cab_2094.
+  3. Chuyển 3 synthetic về train và chia lại P002 vào một tập.
+  4. Thu thêm clip thật cho 3 ô ma trận thiếu.
+  5. Sửa các lỗi OMS (seat, age, belt, mặt nạ, pose, nhãn trẻ) và các lỗi DMS đã xác nhận.
+  6. Xem tiếp các cờ DMS chưa mở và một mẫu ngoài cờ để ước lượng lỗi lọt.
+  7. Chạy lại `kiem_cabin.py` và so sánh số cờ với report hiện tại.

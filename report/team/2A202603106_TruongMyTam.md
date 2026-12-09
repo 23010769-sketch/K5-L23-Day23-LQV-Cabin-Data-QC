@@ -12,7 +12,8 @@ Phần việc: OMS (TV3) trong [src/kiem_cabin.py](../../src/kiem_cabin.py) và 
 - **TODO-7** (`todo7_bai4_pose`): thiếu skeleton, Occluded + Outside, dưới 6 điểm Visible mà không ghi UNCERTAIN_SCOPE, đảo trái-phải ở vai và hông (không kiểm cổ tay). Mã `thieu_pose`, `pose_occ_out`, `pose_thieu_scope`, `pose_dao_lr`.
 - **Quy tắc nhờ AI**: `pose_dao_lr` trong [src/quy_tac_ai.py](../../src/quy_tac_ai.py), bài thử 5 ca sai (6 cờ) và 5 ca đúng (0 cờ), ghi tại [ket-qua/prompt_ai.md](../../ket-qua/prompt_ai.md).
 - Kết quả trên lô luyện CAB-L01: bắt đủ các lỗi OMS bắt buộc (CAB-L01-013, 017, 018, 021, 022, 023, 025), không cờ nhầm ở hai ca khoanh tay và ghế trẻ em hợp lệ.
-- Lô CAB-B01: 12 cờ OMS mức cao, đã mở ảnh cả 11 ảnh, ghi vào issue I-001 đến I-012 cùng ảnh trong `ket-qua/issue/`.
+- **Quy tắc tuỳ chọn OMS nâng cao** (`tuychon_oms_nang_cao`): `seat_theo_hong`, `belt_khong_can_cu`, `ghe_tre_lech`, `ghe_tre_khong_tre`. Trên lô luyện bắt đủ 3/3 lỗi OMS nâng cao (CAB-L01-014, 026, 028).
+- Lô CAB-B01: 12 cờ OMS mức cao, đã mở cả 11 ảnh, ghi vào issue I-001 đến I-012 cùng ảnh trong `ket-qua/issue/`. Cờ nâng cao (11 cờ mức `tb`/`thap`) đã mở thêm 6 ảnh: 2 lỗi thật về ghế trẻ em (I-039, I-040), 1 belt không căn cứ (I-045) và 4 ghế trẻ em trống hợp lệ (I-041 đến I-044) cùng 1 belt hợp lệ (I-046).
 
 ## Điều rút ra
 
