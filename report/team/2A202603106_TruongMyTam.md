@@ -19,4 +19,4 @@ Phần việc: OMS (TV3) trong [src/kiem_cabin.py](../../src/kiem_cabin.py) và 
 
 Cờ `thieu_mat_na` ở ảnh 38 (ann=246) cho thấy cờ chỉ là câu hỏi: người ghi seat=S4 nhưng hông và mặt nạ #247 nằm ở vùng S3. Lỗi thật là nhãn ghế, không phải thiếu dây, nên cách xử lý là sửa seat thành S3 chứ không vẽ thêm mặt nạ.
 
-Phần còn có thể lọt hoặc cần xác nhận: ảnh 17 (ann=117) có vệt đen trên dây S2 nhưng dữ liệu không có mặt nạ diagonal cho S2, cần người phụ trách xác nhận trước khi vẽ. Script cũng chưa kiểm trường hợp seat theo hông, belt=fastened khi bị che, hay ghế trẻ em thiếu nhãn trẻ (các mục tuỳ chọn chưa làm).
+Phần còn có thể lọt hoặc cần xác nhận: ảnh 17 (ann=117) có vệt đen trên dây S2 nhưng dữ liệu không có mặt nạ diagonal cho S2, cần người phụ trách xác nhận trước khi vẽ. Ở phần OMS nâng cao, cờ `ghe_tre_khong_tre` không tự phân biệt được ghế trẻ em trống hợp lệ (4/5 cờ) với trường hợp thiếu nhãn trẻ thật sự (ảnh 36, I-040), nên luôn cần mở ảnh kiểm tay; tương tự, `belt_khong_can_cu` có thể báo nhầm khi người thiếu skeleton nhưng trên ảnh vẫn thấy mặt nạ dây (ảnh 31, I-046).
