@@ -17,12 +17,12 @@ Kiểm trên lô luyện CAB-L01 (đối chiếu đáp án): recall bắt buộc
 ## 2. Người xem gì
 - **Đã mở ảnh OMS: 11/11 ảnh có cờ OMS** (ảnh 3, 9, 12, 17, 21, 23, 26, 28, 31, 33, 38, lưu tại `ket-qua/issue/`). Cả 12 cờ OMS mức cao đều được ghi là lỗi thật, kèm bằng chứng trong `ket-qua/issue_list.csv`.
 - **Đã đối chiếu dữ liệu: 12 cờ hồ sơ** với `manifest.csv`, `phieu_dong_y.csv`, `chia_tap.csv`, `muc_tieu.json`. Không mở ảnh vì đây là tra cứu bảng.
-- **Chưa mở video: 5 cờ DMS** (cab_1001, cab_1002, cab_1004, cab_1005, cab_1006). Các cờ này đang để trạng thái `can_xem_video`.
+- **Đã mở ảnh/biểu đồ DMS: 5 cờ** (cab_1001, 1002, 1004, 1005, 1006) bằng `xem.py ear` và `xem.py dms`. Cả 5 là lỗi thật. Chưa phát lại file video gốc.
 - Mẫu kiểm tay ngoài cờ: **chưa thực hiện**. Cần mở thêm ảnh OMS không có cờ và một số clip DMS để ước lượng lỗi lọt.
-- Ước lượng precision trên phần đã mở: 12/12 cờ OMS là lỗi thật, tức 100%. Con số này lạc quan vì do một người nhận định, chưa được kiểm chéo.
+- Trong số đã mở: 17 lỗi thật (12 OMS + 5 DMS), 0 hợp lệ, precision ước lượng 100%. Con số này lạc quan vì chỉ mở các cờ cao và do một người nhận định, chưa được kiểm chéo. 12 cờ hồ sơ được tra bảng CSV.
 
 ## 3. Rủi ro đã biết (nói thật phần còn lọt)
-- **Lỗi DMS chưa kiểm bằng video.** Script bắt đúng các lỗi kiểu nhãn và đảo sự kiện, nhưng chưa xác nhận từng cờ trên hình.
+- **DMS mới mở 5/16 cờ.** 11 cờ còn lại (EAR, đảo trái-phải, Point ID trùng, Occluded + Outside, chồng sự kiện, nhắm mắt thiếu sự kiện) chưa được xem hình.
 - **Lỗi script không thấy được:**
   - Mặt nạ dây lệch nhưng không cắt qua cổ tay (script chỉ kiểm cổ tay).
   - Trẻ ở ghế trẻ em mà không có nhãn person (mục tuỳ chọn, chưa làm).
@@ -39,11 +39,11 @@ Kiểm trên lô luyện CAB-L01 (đối chiếu đáp án): recall bắt buộc
 - **Lý do (dẫn mã issue):**
   - Hồ sơ: phiếu C021 đã rút nhưng 5 clip vẫn còn trong manifest (I-013 là đại diện; đủ 5 clip trong report). Phiếu sai người C001 (I-014). Phiếu C045 do nhân viên tick (I-015) và phiếu C026 thiếu tick rut_lai (I-016), mỗi phiếu có nhiều clip liên quan. Một clip thật thiếu phiếu (I-017). Ô 1 thiếu 3 ô ma trận (I-022 đến I-024). Ô 3 có 3 synthetic trong test (I-019 đến I-021) và P002 ở cả hai tập (I-018).
   - OMS: 12 lỗi thật ở mức cao, gồm trùng ghế, trẻ ở ghế lái, thiếu thuộc tính, thiếu mặt nạ 3 ghế, mặt nạ phủ tay, pose đảo trái-phải, điểm occluded + outside, thiếu skeleton (I-001 đến I-012).
-  - DMS: 5 cờ đang chờ mở video (I-025 đến I-029), chưa đủ cơ sở để kết luận.
+  - DMS: 5 lỗi thật đã xem hình (I-025 đến I-029): phone đảo start/end, chớp mắt bị gán eyes_closed, yawn lệch khoảng 60 frame, gaze trống, thiếu skeleton longmayphai.
 - **Việc phải xong trước khi gửi khách:**
   1. Tạm giữ các clip của C021, C045, C026 và cab_2094, xin lại phiếu đúng người.
   2. Chuyển 3 synthetic về train và chia lại P002 vào một tập.
   3. Thu thêm clip thật cho 3 ô ma trận thiếu.
   4. Sửa 12 lỗi OMS mức cao (seat, age, belt, mặt nạ, pose).
-  5. Mở video 5 cờ DMS, cập nhật `issue_list.csv`.
+  5. Sửa 5 lỗi DMS trong `events.csv`, `frames.csv`, `face_points.csv`; xem tiếp 11 cờ DMS còn lại.
   6. Chạy lại `kiem_cabin.py` và so sánh số cờ với report hiện tại.
