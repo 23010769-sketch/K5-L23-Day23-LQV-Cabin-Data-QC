@@ -1,7 +1,7 @@
 # Nhóm Day 23 · Cabin Data QC
 
-- Tên nhóm: 
-- Level/lớp: 
+- Tên nhóm: LQV
+- Level/lớp: Chuyên sâu Data A
 - URL fork public: https://github.com/23010769-sketch/K5-L23-Day23-LuongQuocViet-2A202603127-Cabin-Data-QC
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
