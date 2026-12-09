@@ -1,0 +1,30 @@
+ma_issue,phan,doi_tuong,vi_tri,anh_cat_hoac_toa_do,bai_phien_ban_dieu_khoan,quyet_dinh,viec_can_lam,nguoi_xu_ly,quy_tac_script,ghi_chu
+I-001,oms,3,ann=15;18,ket-qua/issue/oms_0003.png,Bài 1 · Day22-OMS · trùng ghế,loi_that,"sửa seat của ann=18 thành S4 (box nằm ở S4, nhãn ghi S5)",TV3,trung_ghe,"ảnh: hai box S5, ann=18 nằm trong vùng S4"
+I-002,oms,9,ann=51,ket-qua/issue/oms_0009.png,Bài 1 · Day22-OMS · trẻ ở ghế lái,loi_that,kiểm lại age; nếu người lớn thì sửa age=adult,TV3,tre_ghe_lai,ảnh: child ngồi S1 (ghế lái)
+I-003,oms,12,ann=85,ket-qua/issue/oms_0012.png,Bài 1 · Day22-OMS · thiếu thuộc tính,loi_that,chọn belt cho ann=85 (ảnh chưa thấy rõ dây),TV3,thieu_thuoc_tinh,thiếu belt; nhãn hiển thị 'belt ?'
+I-004,oms,17,ann=117,ket-qua/issue/oms_0017.png,Bài 2 · Day22-OMS · mặt nạ dây,loi_that,vẽ mặt nạ diagonal cho S2 nếu dây thật có; xác nhận vệt đen trên ảnh,TV3,thieu_mat_na,"data: S2 belt=fastened, không có seatbelt diagonal S2"
+I-005,oms,21,ann=146;145,ket-qua/issue/oms_0021.png,Bài 2 · Day22-OMS · chỉ tô pixel nhìn thấy,loi_that,cắt vùng cổ tay 10 khỏi mặt nạ diagonal S1,TV3,mat_na_phu_tay,cổ tay 10 (visible) nằm trong mặt nạ ann=146
+I-006,oms,23,ann=160,ket-qua/issue/oms_0023.png,Bài 4 · Day22-OMS · L/R theo ảnh,loi_that,đổi số điểm vai 6/7 theo vị trí trên ảnh,TV3,pose_dao_lr,x(7) > x(6): điểm 7 nằm bên phải điểm 6
+I-007,oms,23,ann=160,ket-qua/issue/oms_0023.png,Bài 4 · Day22-OMS · L/R theo ảnh,loi_that,đổi số điểm hông 12/13 theo vị trí trên ảnh,TV3,pose_dao_lr,x(13) > x(12): điểm 13 nằm bên phải điểm 12
+I-008,oms,26,ann=180,ket-qua/issue/oms_0026.png,Bài 4 · Day22-OMS · Occluded + Outside,loi_that,chọn một trạng thái cho điểm 14 (đang vừa occluded vừa outside),TV3,pose_occ_out,điểm 14 occluded=1 và outside=1
+I-009,oms,28,ann=194,ket-qua/issue/oms_0028.png,Bài 4 · Day22-OMS · UNCERTAIN_SCOPE,loi_that,ghi UNCERTAIN_SCOPE hoặc để người phụ trách chốt; chỉ 5/17 điểm visible,TV3,pose_thieu_scope,"5/17 điểm visible, scope trống"
+I-010,oms,31,ann=206,ket-qua/issue/oms_0031.png,Bài 4 · Day22-OMS · thiếu skeleton,loi_that,xác định skeleton cho ann=206 (người bị che) hoặc để trống có ghi chú,TV3,thieu_pose,không có dòng pose_points.csv cho ann=206
+I-011,oms,33,ann=219,ket-qua/issue/oms_0033.png,Bài 2 · Day22-OMS · thiếu mặt nạ,loi_that,bổ sung mặt nạ diagonal S5 nếu dây thật có,TV3,thieu_mat_na,"data: S5 belt=fastened, không có seatbelt diagonal S5"
+I-012,oms,38,ann=246,ket-qua/issue/oms_0038.png,Bài 1 · Day22-OMS · seat theo vị trí người,loi_that,sửa seat của ann=246 thành S3 (người và mặt nạ #247 nằm ở S3),TV3,thieu_mat_na,nhãn S4 nhưng hông và mặt nạ #247 ở vùng S3; lỗi là nhãn ghế
+I-013,hoso,cab_2042.mp4,consent_id,manifest.csv · cab_2042.mp4 · consent_id,Ô 2 · Day23 · phiếu đã rút,loi_that,"tạm giữ clip, xoá khỏi tập train/test, báo team model",TV1,phieu_khong_hop_le,C021 trạng thái da_rut ngày 2026-12-01
+I-014,hoso,cab_2094.mp4,consent_id,manifest.csv · cab_2094.mp4 · consent_id,Ô 2 · Day23 · sai người,loi_that,tìm phiếu đúng cho P002 hoặc tạm giữ clip,TV1,phieu_sai_nguoi,"C001 thuộc P001, clip thuộc P002"
+I-015,hoso,cab_2082.mp4,consent_id,manifest.csv · cab_2082.mp4 · consent_id,Ô 2 · Day23 · người tick,loi_that,xin lại phiếu C045 do chính người tham gia tick,TV1,phieu_khong_hop_le,C045 nguoi_tick = nhan_vien
+I-016,hoso,cab_2214.mp4,consent_id,manifest.csv · cab_2214.mp4 · consent_id,Ô 2 · Day23 · thiếu tick,loi_that,"tạm giữ clip, xin lại phiếu C026 đủ tick rut_lai",TV1,phieu_khong_hop_le,C026 rut_lai = 0
+I-017,hoso,cab_2033.mp4,consent_id,manifest.csv · cab_2033.mp4 · consent_id,Ô 2 · Day23 · thiếu phiếu,loi_that,không dùng clip cho đến khi có phiếu,TV1,thieu_phieu,"clip thật, consent_id trống, ghi chú 'phiếu gửi sau'"
+I-018,hoso,P002,split,manifest.csv / chia_tap.csv · P002 · split,Ô 3 · Day23 · rò rỉ người,loi_that,đưa mọi clip của P002 về một tập,TV1,ro_ri_nguoi,P002 có clip ở train và test
+I-019,hoso,syn_0001.png,split,chia_tap.csv · syn_0001.png · split,Ô 3 · Day23 · synthetic trong test,loi_that,chuyển về train,TV1,synth_trong_test,ảnh synthetic nằm trong test
+I-020,hoso,syn_0002.png,split,chia_tap.csv · syn_0002.png · split,Ô 3 · Day23 · synthetic trong test,loi_that,chuyển về train,TV1,synth_trong_test,ảnh synthetic nằm trong test
+I-021,hoso,syn_0003.png,split,chia_tap.csv · syn_0003.png · split,Ô 3 · Day23 · synthetic trong test,loi_that,chuyển về train,TV1,synth_trong_test,ảnh synthetic nằm trong test
+I-022,hoso,ma_tran,khau_trang|dem_ir,muc_tieu.json · ma trận,Ô 1 · Day23 · ô phủ thiếu,loi_that,thu thêm clip thật cho ô này,TV1,o_thieu,7 clip thật < mục tiêu 10
+I-023,hoso,ma_tran,khau_trang|nang_gat,muc_tieu.json · ma trận,Ô 1 · Day23 · ô phủ thiếu,loi_that,thu thêm clip thật cho ô này,TV1,o_thieu,0 clip thật < mục tiêu 10
+I-024,hoso,ma_tran,khau_trang|ham,muc_tieu.json · ma trận,Ô 1 · Day23 · ô phủ thiếu,loi_that,thu thêm clip thật cho ô này,TV1,o_thieu,8 clip thật < mục tiêu 10
+I-025,dms,cab_1002,120-269,events.csv · cab_1002 · dòng 4,DMS (Day 21) · end < start,can_xem_video,đổi lại start/end (dòng 4 phone 269→120),TV2,end_nho_hon_start,"dữ liệu đảo, chưa mở video"
+I-026,dms,cab_1005,141-146,events.csv · cab_1005 · dòng 8,DMS (Day 21) · sự kiện quá ngắn,can_xem_video,"mở video, nếu chỉ chớp mắt thì xoá sự kiện",TV2,su_kien_qua_ngan,eyes_closed 6 frame < 16
+I-027,dms,cab_1001,286-348,events.csv · cab_1001 · dòng 3,DMS (Day 21) · sự kiện lệch frame,can_xem_video,mở frame 286–348 để kiểm mouth=yawn; dời sự kiện nếu lệch,TV2,su_kien_vs_frame,chỉ 3/63 frame mouth=yawn
+I-028,dms,cab_1004,300-304,frame cab_1004 · 300-304,DMS (Day 21) · giá trị nhãn,can_xem_video,sửa giá trị gaze về bảng mã,TV2,gia_tri_khong_hop_le,gaze ngoài bảng mã
+I-029,dms,cab_1006,20-80,face_points.csv · cab_1006 · 20-80,Bài 3 · skeleton thiếu,can_xem_video,"mở frame 20–80, kiểm skeleton có bị thiếu thật không",TV2,thieu_skeleton,skeleton không có điểm nào
