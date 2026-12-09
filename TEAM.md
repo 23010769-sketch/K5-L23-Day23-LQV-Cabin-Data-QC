@@ -6,9 +6,9 @@
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
-| | | TV1 · Hồ sơ: TODO-1, TODO-2; bỏ lời gọi `hoso_thieu_phieu_co_ban`; issue hồ sơ | TV2 |
-| | | TV2 · DMS và Bài 3: TODO-3, TODO-4, TODO-5; issue DMS | TV3 |
-| | | TV3 · OMS: TODO-6, TODO-7; issue OMS (đủ cờ mức `cao`); `ket-qua/prompt_ai.md` | TV1 |
+| 2A202603127 | Lương Quốc Việt | TV1 · Hồ sơ: TODO-1, TODO-2; bỏ lời gọi `hoso_thieu_phieu_co_ban`; issue hồ sơ | Trần Thị Ngọc Ánh |
+| 2A202603157 | Trần Thị Ngọc Ánh | TV2 · DMS và Bài 3: TODO-3, TODO-4, TODO-5; issue DMS | Trương Mỹ Tâm |
+| 2A202603106 | Trương Mỹ Tâm | TV3 · OMS: TODO-6, TODO-7; issue OMS (đủ cờ mức `cao`); `ket-qua/prompt_ai.md` | Lương Quốc Việt |
 
 Ghi chú phân việc: TV1 cầm thêm Ô 4 và quyết định lô chung (`report/team/group_report.md`). Cả nhóm cùng chốt quyết định lô. Mỗi người tự viết báo cáo cá nhân và Ô 5.
 
