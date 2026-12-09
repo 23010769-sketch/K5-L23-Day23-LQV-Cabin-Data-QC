@@ -19,4 +19,4 @@ Phần việc: DMS và Bài 3 (TV2) trong [src/kiem_cabin.py](../../src/kiem_cab
 
 Hai ca hợp lệ trong lô luyện dễ bị cờ nhầm nếu dùng quy tắc quá thô: cab_9002 đeo kính có EAR lúc mở chỉ khoảng 0,21 (CAB-L01-005) và cab_9004 đeo khẩu trang có môi Outside khi mouth=occluded (CAB-L01-012). Vì vậy EAR lấy ngưỡng theo trung vị của chính clip và cờ Occluded + Outside bỏ qua điểm môi khi mouth=occluded.
 
-Phần còn có thể lọt: clip có quá ít frame eye=open khiến ngưỡng EAR kém tin cậy. Mới xem 6/8 clip DMS; các cờ EAR, đảo trái-phải, Point ID trùng, Occluded + Outside, chồng sự kiện còn lại cần mở hình trước Day 24 để biết nhãn sai hay điểm Bài 3 sai.
+Phần còn có thể lọt: clip có quá ít frame eye=open khiến ngưỡng EAR kém tin cậy. Đã xem biểu đồ EAR/MAR cả 8 clip và ảnh frame cho các cờ cấu trúc Bài 3 (I-047 đến I-052 là lỗi thật), nhưng chưa phát lại video gốc; cần phát lại video cho các cờ mức `tb` (`nhay_diem`, `diem_ngoai_hop`) trước Day 24 để biết nhãn sai hay điểm Bài 3 sai.
