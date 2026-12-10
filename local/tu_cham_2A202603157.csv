@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Đã hiểu cách đọc yêu cầu và đối chiếu bằng chứng theo quy tắc QC, nhưng Ô 5 này chưa có bằng chứng riêng cho Day 16.","Ôn lại checklist thu thập và ghi lại một ví dụ dữ liệu đúng/sai theo yêu cầu."
+Synthetic & domain gap,Day 17–18,2,"Đã phân biệt dữ liệu synthetic và real trong TODO-1/TODO-2; synthetic không cần phiếu và không được nằm ở test.","Kiểm tra lại các trường hợp synthetic/real trong hồ sơ và ghi chú ảnh hưởng của domain gap."
+Pipeline & active learning,Day 19,2,"Đã chạy và đối chiếu pipeline QC trên lô luyện CAB-L01, đạt recall bắt buộc 100%.","Chạy lại pipeline sau khi sửa lỗi và lưu kết quả kiểm tra để đối chiếu."
+Road elements & SVM,Day 20,2,"Chưa có bằng chứng trực tiếp trong phần việc Day 23; chỉ tiếp tục áp dụng quy trình kiểm dữ liệu có cấu trúc.","Ôn lại nội dung Day 20 và hoàn thành một bài thực hành còn thiếu nếu Coach yêu cầu."
+Gán nhãn DMS & OMS,Day 21–22,3,"Đã hoàn thành TODO-3, TODO-4, TODO-5: đối chiếu event/frame, EAR theo clip, cấu trúc 50 điểm và trái/phải theo ảnh.","Phát lại video gốc cho các cờ DMS mức tb như nhay_diem và diem_ngoai_hop, rồi cập nhật quyết định nếu cần."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Đã kiểm 23 cờ DMS trên CAB-B01, mở biểu đồ/ảnh xác nhận và kiểm chéo phần OMS cho thành viên nhóm.","Hoàn tất kiểm chéo các cờ còn lại, xác nhận report cuối và nộp file Ô 5 riêng trên LMS."
